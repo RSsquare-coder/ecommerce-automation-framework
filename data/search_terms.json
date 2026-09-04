@@ -1,0 +1,13 @@
+{
+  "valid_searches": [
+    { "keyword": "top", "expect_results": true },
+    { "keyword": "dress", "expect_results": true },
+    { "keyword": "jeans", "expect_results": true }
+  ],
+  "invalid_searches": [
+    { "keyword": "zzxxqqnonexistentproduct123", "expect_results": false }
+  ],
+  "brand_filter_cases": [
+    { "keyword": "top", "brand": "Polo" }
+  ]
+}
