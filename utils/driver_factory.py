@@ -31,7 +31,7 @@ class DriverFactory:
             options.add_argument("--disable-gpu")
             options.add_argument("--no-sandbox")
             options.add_argument("--disable-dev-shm-usage")
-            # Reduce automation fingerprint (Amazon is sensitive to bot signals)
+            # Reduce automation fingerprint
             options.add_argument("--disable-blink-features=AutomationControlled")
             options.add_experimental_option("excludeSwitches", ["enable-automation"])
             options.add_experimental_option("useAutomationExtension", False)

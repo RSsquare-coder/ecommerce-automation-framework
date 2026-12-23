@@ -1,20 +1,19 @@
 # E-Commerce Automation Framework (Selenium + Pytest + CI/CD + AI-Assisted Testing)
 
-A Selenium/Pytest automation framework targeting Amazon's search, filter, and
-product-detail flows — built with a Page Object Model, CI/CD integration
-(Jenkins + GitHub Actions), and two AI-assisted tooling scripts powered by the
-Anthropic API.
+A Selenium/Pytest automation framework for
+[Automation Exercise](https://automationexercise.com), a practice online store.
+It covers search and brand filtering, and is built with a Page Object Model, a
+Jenkins pipeline, and two AI-assisted scripts powered by the Anthropic API.
 
 ## Why this project
 
-Most portfolio automation projects stop at "Selenium clicks some buttons."
-This one is scoped to show three things a hiring manager screens for:
+It shows three things:
 
 1. **A maintainable framework**, not a script — Page Object Model, explicit
    waits, data-driven tests, retry-safe clicks, structured logging, and
    HTML/screenshot reporting.
-2. **CI/CD ownership** — a working `Jenkinsfile` and a GitHub Actions
-   workflow, both running the suite headlessly and archiving reports.
+2. **CI/CD** — a `Jenkinsfile` that runs the suite headlessly and archives
+   the reports.
 3. **Applied AI in the QA workflow** — a test-case generator that turns a
    plain-English requirement into a framework-consistent Pytest stub, and a
    self-healing locator suggester for when the DOM shifts.
@@ -42,7 +41,6 @@ ecommerce-automation-framework/
 │   ├── test_case_generator.py   # requirement (plain English) -> Pytest stub
 │   └── locator_healer.py        # broken locator -> AI-suggested replacement
 ├── Jenkinsfile
-├── .github/workflows/ci.yml
 ├── pytest.ini
 └── requirements.txt
 ```
@@ -72,22 +70,18 @@ pytest tests/test_search.py -v
 Reports land in `reports/report.html`; failure screenshots land in
 `reports/screenshots/`.
 
-## Scope note on Amazon
+## Current status
 
-Amazon actively fingerprints and blocks bot-like traffic on login and
-checkout. This framework deliberately scopes to **search → filter → product
-detail → add-to-cart button state**, which is realistic to automate reliably
-without tripping CAPTCHA/bot-detection walls. This is a design decision worth
-stating directly in interviews — it shows judgment about what's safe and
-useful to automate on a real production site versus a sandboxed demo app.
+- **Search and brand filter:** all 5 tests passed in the last recorded run
+  (4 September 2026).
+- **Product details:** the 2 tests in `tests/test_product_details.py` do not
+  pass yet. Their locators and search terms were written for a different store
+  and still need updating for Automation Exercise.
 
 ## CI/CD
 
 - **Jenkins**: `Jenkinsfile` sets up a venv, installs dependencies, runs the
   suite, and publishes the HTML report + archives screenshots on failure.
-- **GitHub Actions**: `.github/workflows/ci.yml` runs on every push/PR to
-  `main` plus a nightly scheduled run, uploading the report as a build
-  artifact.
 
 ## AI-assisted tooling
 
@@ -100,16 +94,15 @@ python -c "
 from utils.driver_factory import DriverFactory
 from ai_tools.locator_healer import suggest_locator
 d = DriverFactory.get_driver(headless=True)
-d.get('https://www.amazon.in')
-print(suggest_locator(d, 'main search input box'))
+d.get('https://automationexercise.com/products')
+print(suggest_locator(d, 'product search box'))
 d.quit()
 "
 ```
 
 Both are intentionally **suggest-and-review** tools, not silent auto-patchers
 — generated code and locator suggestions are meant to be read and approved
-before merging, which is the defensible way to talk about "AI in testing" in
-an interview without overclaiming autonomous behavior.
+before merging.
 
 ## Possible extensions
 

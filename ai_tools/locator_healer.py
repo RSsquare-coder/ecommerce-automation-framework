@@ -1,12 +1,11 @@
 """
 Self-Healing Locator Helper
 ----------------------------
-When a locator breaks (e.g. Amazon changes a CSS class), this pulls the
+When a locator breaks (e.g. the site changes a CSS class), this pulls the
 current page's relevant HTML snippet and asks Claude to suggest a
 replacement locator. This is a *review-and-approve* tool, not a silent
 auto-fixer: it logs a suggestion for a human to verify and update in the
-page object, which is the defensible way to describe "AI self-healing"
-in an interview (no black-box auto-patching of production test code).
+page object. It never patches test code by itself.
 
 Usage (from within a test/page object on a caught NoSuchElementException):
     from ai_tools.locator_healer import suggest_locator

@@ -36,7 +36,7 @@ class BasePage:
 
     def click(self, locator, retries: int = 2):
         """Click with a short retry loop to absorb intercepted/stale clicks,
-        which are common on Amazon due to sticky headers and dynamic overlays."""
+        which are common with sticky headers and dynamic overlays."""
         last_exc = None
         for attempt in range(retries + 1):
             try:
