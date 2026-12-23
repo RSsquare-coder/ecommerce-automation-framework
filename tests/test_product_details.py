@@ -1,38 +1,45 @@
 """
-Product detail page tests: navigates from a search into a product page
-and validates title, price, and cart-button presence/behavior.
+Product detail page tests: open a product from the search results, then
+check its details and that it can be added to the cart.
 """
 
+import re
+
 from pages.home_page import HomePage
-from pages.search_results_page import SearchResultsPage
 from pages.product_page import ProductPage
+from pages.search_results_page import SearchResultsPage
+
+SEARCH_KEYWORD = "top"
+
+
+def open_first_result(driver):
+    """Search, open the first product, and return its page and listed name and price."""
+    HomePage(driver).load().search_for(SEARCH_KEYWORD)
+
+    results = SearchResultsPage(driver)
+    results.wait_for_url_contains("search=")
+    assert results.get_result_count() > 0, "Precondition failed: no search results to open"
+    listed_title = results.get_result_titles()[0]
+    listed_price = results.get_result_prices_as_ints()[0]
+
+    results.click_result(0)
+    results.wait_for_url_contains("/product_details/")
+    return ProductPage(driver), listed_title, listed_price
 
 
 def test_product_page_displays_core_details(driver):
-    home = HomePage(driver).load()
-    home.search_for("wireless mouse")
+    product, listed_title, listed_price = open_first_result(driver)
 
-    results = SearchResultsPage(driver)
-    assert results.get_result_count() > 0, "Precondition failed: no search results to open"
-    results.click_result(0)
-
-    product = ProductPage(driver)
-    assert product.get_title(), "Product title should not be empty"
-    assert product.is_add_to_cart_visible(), "Add to Cart button should be visible on a product page"
+    assert product.get_title() == listed_title, "Product name should match the search results"
+    price = int(re.sub(r"\D", "", product.get_price()))
+    assert price == listed_price, "Product price should match the search results"
+    assert "In Stock" in product.get_availability_text(), "Product should show as in stock"
+    assert product.is_add_to_cart_visible(), "Add to cart button should be visible"
 
 
-def test_add_to_cart_button_is_clickable(driver):
-    home = HomePage(driver).load()
-    home.search_for("laptop stand")
+def test_add_to_cart_shows_confirmation(driver):
+    product, _, _ = open_first_result(driver)
 
-    results = SearchResultsPage(driver)
-    results.click_result(0)
+    product.add_to_cart()
 
-    product = ProductPage(driver)
-    if product.is_add_to_cart_visible():
-        product.add_to_cart()
-        # Amazon shows a cart confirmation sidebar/toast on success
-        assert driver.current_url, "Driver should still hold a valid page after add-to-cart"
-    else:
-        # Some listings redirect to a variant-selection state instead
-        assert product.get_availability_text() != "", "Expected either Add to Cart or availability text"
+    assert product.is_added_to_cart_message_visible(), "Expected the 'Added!' message after adding to cart"

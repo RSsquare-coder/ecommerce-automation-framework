@@ -32,9 +32,9 @@ Selenium framework. Follow these conventions exactly:
 
 - Page objects already exist: HomePage (home.load(), home.search_for(keyword)),
   SearchResultsPage (get_result_count(), get_result_titles(), click_result(index),
-  filter_by_price(min, max), get_result_prices_as_ints()), ProductPage
+  filter_by_brand(brand), get_page_heading(), get_result_prices_as_ints()), ProductPage
   (get_title(), get_price(), is_add_to_cart_visible(), add_to_cart(),
-  get_availability_text()).
+  is_added_to_cart_message_visible(), get_availability_text()).
 - Tests use a `driver` pytest fixture (already defined in conftest.py) — do not
   create a driver yourself.
 - Import page objects with: from pages.home_page import HomePage (etc).

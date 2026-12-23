@@ -21,6 +21,7 @@ class SearchResultsPage(BasePage):
 
     def click_result(self, index: int = 0):
         links = self.driver.find_elements(*self.VIEW_PRODUCT_LINKS)
+        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", links[index])
         links[index].click()
         return links
 

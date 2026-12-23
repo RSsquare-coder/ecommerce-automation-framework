@@ -2,7 +2,7 @@
 
 A Selenium/Pytest automation framework for
 [Automation Exercise](https://automationexercise.com), a practice online store.
-It covers search and brand filtering, and is built with a Page Object Model, a
+It covers search, brand filtering and product pages, and is built with a Page Object Model, a
 Jenkins pipeline, and two AI-assisted scripts powered by the Anthropic API.
 
 ## Why this project
@@ -70,13 +70,12 @@ pytest tests/test_search.py -v
 Reports land in `reports/report.html`; failure screenshots land in
 `reports/screenshots/`.
 
-## Current status
+## What the tests cover
 
-- **Search and brand filter:** all 5 tests passed in the last recorded run
-  (4 September 2026).
-- **Product details:** the 2 tests in `tests/test_product_details.py` do not
-  pass yet. Their locators and search terms were written for a different store
-  and still need updating for Automation Exercise.
+- **Search (4 tests):** three searches with results and one with none.
+- **Brand filter (1 test):** the results page shows the chosen brand.
+- **Product details (2 tests):** the name and price match the search results,
+  the product is in stock, and adding it to the cart shows a confirmation.
 
 ## CI/CD
 
